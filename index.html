@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Corporation: Agentic Readiness Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #005f73, #0a9396);
+            color: white;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0.25rem;
+            width: 2px;
+            height: 100%;
+            background-color: #94d2bd;
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 9999px;
+            background-color: #ee9b00;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#005f73] mb-2">The Path to an Agentic Enterprise</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">A visual summary of ACME Corporation's application and data readiness for an AI-driven future, based on the Agentic Readiness Maturity Model (ARMM).</p>
+        </header>
+
+        <section id="overview" class="mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="card stat-card">
+                    <h3 class="text-5xl font-bold">8</h3>
+                    <p class="text-xl mt-2 text-blue-100">Critical Applications Assessed</p>
+                </div>
+                <div class="card stat-card">
+                    <h3 class="text-5xl font-bold">14</h3>
+                    <p class="text-xl mt-2 text-blue-100">Key Data Assets Inventoried</p>
+                </div>
+                <div class="card stat-card">
+                    <h3 class="text-5xl font-bold">5</h3>
+                    <p class="text-xl mt-2 text-blue-100">Pillars of Readiness Evaluated</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="readiness-model" class="mb-16">
+             <h2 class="text-3xl font-bold text-center mb-8 text-[#005f73]">Understanding Agentic Readiness (ARMM)</h2>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card border-l-4 border-[#ae2012]">
+                    <h3 class="font-bold text-xl text-[#ae2012]">Level 0: Not Ready</h3>
+                    <p class="text-gray-600 mt-2">Manual, siloed, and inaccessible. Requires extreme measures for any agentic use.</p>
+                </div>
+                <div class="card border-l-4 border-[#ca6702]">
+                    <h3 class="font-bold text-xl text-[#ca6702]">Level 1: Minimal</h3>
+                    <p class="text-gray-600 mt-2">Digitally accessible but brittle. Relies on screen-scraping or manual data cleansing.</p>
+                </div>
+                <div class="card border-l-4 border-[#e9d8a6]">
+                    <h3 class="font-bold text-xl text-[#e9d8a6]">Level 2: Intermediate</h3>
+                    <p class="text-gray-600 mt-2">Programmatically accessible via basic APIs but lacks real-time capabilities and rich metadata.</p>
+                </div>
+                <div class="card border-l-4 border-[#0a9396]">
+                    <h3 class="font-bold text-xl text-[#0a9396]">Level 3: Optimal</h3>
+                    <p class="text-gray-600 mt-2">Architected for AI. High-quality, real-time, semantically rich, and fully governed.</p>
+                </div>
+             </div>
+        </section>
+
+        <section id="application-readiness" class="mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="card">
+                    <h2 class="text-3xl font-bold text-[#005f73] mb-4">Application Readiness: The "Tool" Inventory</h2>
+                    <p class="text-gray-600 mb-6">In an agentic future, applications are the "tools" AI agents use to execute tasks. The quality of their API is paramount. The assessment reveals a stark divide: modern SaaS platforms are ready, while legacy systems create a significant "drag effect," hindering innovation.</p>
+                    <div class="chart-container">
+                        <canvas id="appReadinessChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                     <h3 class="text-2xl font-bold text-center text-[#005f73] mb-4">API Maturity by Business Domain</h3>
+                     <p class="text-gray-600 mb-6 text-center">The readiness of applications varies dramatically across the enterprise, highlighting where engineering practices are mature versus where they represent a cultural and technical anchor.</p>
+                    <div class="chart-container h-[400px] md:h-[420px]">
+                        <canvas id="appDomainChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="data-readiness" class="mb-16">
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="order-2 lg:order-1 card">
+                    <h3 class="text-2xl font-bold text-center text-[#005f73] mb-4">The Four Horsemen of Data Failure</h3>
+                    <p class="text-gray-600 mb-6 text-center">Beyond simple quality, data readiness for AI is blocked by critical gaps. A widespread lack of semantic context ("Semantic Poverty") is the single greatest inhibitor to advanced agentic reasoning.</p>
+                    <div class="chart-container">
+                        <canvas id="dataFailureRadarChart"></canvas>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 card">
+                    <h2 class="text-3xl font-bold text-[#005f73] mb-4">Data Readiness: The "Knowledge" Inventory</h2>
+                    <p class="text-gray-600 mb-6">For an AI agent, data is the real-time knowledge used for reasoning and planning. The inventory shows that while some data is high-quality, much of it is stale, untrustworthy, and lacks the semantic meaning needed for intelligent action.</p>
+                    <div class="chart-container">
+                        <canvas id="dataReadinessChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategic-divide" class="mb-16">
+            <div class="card">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#005f73]">The Strategic Divide: Readiness Heatmap</h2>
+                <p class="text-gray-600 text-center max-w-4xl mx-auto mb-8">When viewed together, the application and data inventories reveal an enterprise split into two distinct realities. Modern, SaaS-driven domains are prepared for agentic pilots, while legacy-bound domains pose a significant risk and require foundational investment before they can participate in an AI-driven future.</p>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-center border-collapse">
+                        <thead>
+                            <tr class="bg-[#005f73] text-white">
+                                <th class="p-3 font-semibold text-sm">Business Domain</th>
+                                <th class="p-3 font-semibold text-sm">Application Readiness (Avg)</th>
+                                <th class="p-3 font-semibold text-sm">Data Readiness (Avg)</th>
+                                <th class="p-3 font-semibold text-sm">Overall Outlook</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="p-4 font-medium">Sales & Marketing</td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#0a9396] text-white">3.0</span></td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#0a9396] text-white">3.0</span></td>
+                                <td class="p-4 font-bold text-[#0a9396]">Ready for Pilots</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 bg-gray-50">
+                                <td class="p-4 font-medium">Customer Service</td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#0a9396] text-white">3.0</span></td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#0a9396] text-white">3.0</span></td>
+                                <td class="p-4 font-bold text-[#0a9396]">Ready for Pilots</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="p-4 font-medium">Human Resources</td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#0a9396] text-white">3.0</span></td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#94d2bd] text-[#005f73]">2.5</span></td>
+                                <td class="p-4 font-bold text-[#0a9396]">Ready for Pilots</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 bg-gray-50">
+                                <td class="p-4 font-medium">Finance</td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#e9d8a6] text-[#ca6702]">1.5</span></td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#ca6702] text-white">1.0</span></td>
+                                <td class="p-4 font-bold text-[#ca6702]">Mixed / Concerning</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="p-4 font-medium">Supply Chain</td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#ca6702] text-white">1.0</span></td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#ae2012] text-white">0.3</span></td>
+                                <td class="p-4 font-bold text-[#ae2012]">High Risk</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="p-4 font-medium">Manufacturing</td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#ae2012] text-white">0.0</span></td>
+                                <td class="p-4"><span class="font-bold py-1 px-3 rounded-full bg-[#ae2012] text-white">0.0</span></td>
+                                <td class="p-4 font-bold text-[#ae2012]">Critical State</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="mb-16">
+            <div class="card">
+                 <h2 class="text-3xl font-bold text-center mb-8 text-[#005f73]">The Path Forward: A Prioritized Roadmap</h2>
+                 <div class="relative">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h3 class="text-xl font-bold text-[#ee9b00]">Phase 1: Foundational Readiness (Months 0-6)</h3>
+                        <p class="text-gray-600 mt-2">Focus on closing critical enterprise-wide gaps. Establish the governance and technical scaffolding required for safe and scalable AI deployment.</p>
+                        <ul class="list-disc list-inside mt-3 space-y-1 text-gray-700">
+                            <li>Establish AI Governance Program (NIST AI RMF)</li>
+                            <li>Launch Enterprise Knowledge & API Initiatives</li>
+                            <li>Remediate Critical High-Risk Data Gaps</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h3 class="text-xl font-bold text-[#ee9b00]">Phase 2: Pilot Implementations (Months 6-12)</h3>
+                        <p class="text-gray-600 mt-2">Demonstrate tangible value and generate organizational learning through carefully selected pilots in both high-readiness and legacy environments.</p>
+                         <ul class="list-disc list-inside mt-3 space-y-1 text-gray-700">
+                            <li>Pilot 1: "Smart Ticket Routing" on Modern Systems (Zendesk/Salesforce)</li>
+                            <li>Pilot 2: "Brittle Bridge" Automation on Legacy MES using RPA</li>
+                            <li>Pilot 3: Create first "Data Product" from unstructured data</li>
+                        </ul>
+                    </div>
+                     <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <h3 class="text-xl font-bold text-[#ee9b00]">Phase 3: Scaling & Modernization (Months 12-24)</h3>
+                        <p class="text-gray-600 mt-2">Leverage learnings to expand successful agentic workflows and build the business case for retiring high-risk legacy systems.</p>
+                         <ul class="list-disc list-inside mt-3 space-y-1 text-gray-700">
+                            <li>Scale successful agentic workflows across the enterprise</li>
+                            <li>Initiate strategic modernization of legacy applications</li>
+                            <li>Expand the Data Product program to new domains</li>
+                        </ul>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>ACME Corporation | Agentic Readiness Report | Appendix 16.2 Visual Summary</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label, maxLength = 16) => {
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const chartOptionsTemplate = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            size: 12
+                        },
+                        color: '#4A5568'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const colors = {
+            level3: '#0a9396',
+            level2: '#e9d8a6',
+            level1: '#ca6702',
+            level0: '#ae2012',
+            accent1: '#94d2bd',
+            accent2: '#ee9b00'
+        };
+
+        const appReadinessData = {
+            labels: ['Level 3: Optimal', 'Level 2: Intermediate', 'Level 1: Minimal', 'Level 0: Not Ready'],
+            datasets: [{
+                label: 'Application Readiness',
+                data: [3, 2, 2, 1],
+                backgroundColor: [colors.level3, colors.level2, colors.level1, colors.level0],
+                borderColor: '#FFFFFF',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('appReadinessChart'), {
+            type: 'doughnut',
+            data: appReadinessData,
+            options: { ...chartOptionsTemplate }
+        });
+
+        const dataReadinessData = {
+            labels: ['Level 3: Optimal', 'Level 2: Intermediate', 'Level 1: Minimal', 'Level 0: Not Ready'],
+            datasets: [{
+                label: 'Data Asset Readiness',
+                data: [4, 1, 5, 4],
+                backgroundColor: [colors.level3, colors.level2, colors.level1, colors.level0],
+                borderColor: '#FFFFFF',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('dataReadinessChart'), {
+            type: 'doughnut',
+            data: dataReadinessData,
+            options: { ...chartOptionsTemplate }
+        });
+
+        const appDomainData = {
+            labels: ['Sales/HR/CS', 'Finance', 'Supply Chain', 'Manufacturing'],
+            datasets: [
+                {
+                    label: 'Level 3',
+                    data: [3, 0, 0, 0],
+                    backgroundColor: colors.level3,
+                },
+                {
+                    label: 'Level 2',
+                    data: [1, 1, 0, 0],
+                    backgroundColor: colors.level2,
+                },
+                {
+                    label: 'Level 1',
+                    data: [0, 1, 1, 0],
+                    backgroundColor: colors.level1,
+                },
+                {
+                    label: 'Level 0',
+                    data: [0, 0, 0, 1],
+                    backgroundColor: colors.level0,
+                }
+            ]
+        };
+        new Chart(document.getElementById('appDomainChart'), {
+            type: 'bar',
+            data: appDomainData,
+            options: {
+                ...chartOptionsTemplate,
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+
+        const dataFailureData = {
+            labels: ['Data Quality', 'Semantic Richness', ['Real-time', 'Accessibility'], ['Data Lineage &', 'Provenance']],
+            datasets: [{
+                label: 'Enterprise Average Score (out of 3)',
+                data: [1.8, 0.9, 1.4, 1.1],
+                backgroundColor: 'rgba(0, 95, 115, 0.2)',
+                borderColor: '#005f73',
+                pointBackgroundColor: '#005f73',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: '#005f73',
+                borderWidth: 2
+            }]
+        };
+        new Chart(document.getElementById('dataFailureRadarChart'), {
+            type: 'radar',
+            data: dataFailureData,
+            options: {
+                ...chartOptionsTemplate,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                        pointLabels: { font: { size: 13, weight: 'bold' }, color: '#005f73' },
+                        ticks: {
+                            backdropColor: 'transparent',
+                            color: '#4A5568',
+                            stepSize: 1,
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 3
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
